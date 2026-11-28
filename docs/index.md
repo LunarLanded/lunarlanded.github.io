@@ -26,6 +26,14 @@ Photography, and a few tools I built because I needed them.
 
     [:octicons-arrow-right-24: Get started](plugin/index.md)
 
+-   :material-clock-alert-outline:{ .lg .middle } __Hello_World__
+
+    ---
+
+    A monthly risk index, built as a successor to the Doomsday Clock. Draft.
+
+    [:octicons-arrow-right-24: Latest reading](hello-world/index.md)
+
 -   :material-account:{ .lg .middle } __About__
 
     ---
@@ -43,5 +51,6 @@ Photography, and a few tools I built because I needed them.
     This is a good spot for a short "what's new" list — a new gallery, a plugin
     release, a print drop. Delete the admonition once you've written yours.
 
+- **Hello_World** — first draft readings, November 2026 at 63.5. [See it](hello-world/index.md)
 - **Plugin v0.1.0** — first public release. [Changelog](plugin/changelog.md)
 - **New series** — [Landscapes](portfolio/landscapes.md)

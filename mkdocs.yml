@@ -199,6 +199,7 @@ nav:
       - Usage: plugin/usage.md
       - Changelog: plugin/changelog.md
       - FAQ: plugin/faq.md
+  - Hello_World: hello-world/index.md
   - About:
       - about/index.md
       - Contact: about/contact.md
