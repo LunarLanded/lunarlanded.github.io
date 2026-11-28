@@ -115,6 +115,47 @@ need to:
 It's a repo move, not a rewrite — the MkDocs config and content carry over
 unchanged. Worth knowing it's coming rather than discovering it mid-migration.
 
+## Checks that run on every push
+
+The `ci` workflow runs these on every push to `main` (Obsidian's vault
+backups included) and on every pull request. It takes about a minute, and
+GitHub only emails you when something fails. The site is only published if
+all of them pass.
+
+| Check | What it catches |
+| ----- | --------------- |
+| Site builds | `mkdocs build --strict`: a broken link between pages, a link to a heading that doesn't exist, or a page under `docs/` that isn't in `nav:` |
+| Secrets | gitleaks looks for passwords, tokens and keys in the new commits |
+| Big files | anything over 1 MB (usually a full-size export by mistake) |
+| Stray files | anything at the top of the repo that isn't part of the site, such as a loose Obsidian note |
+| Email addresses | any address in the site's files other than `hello@csiegel.photography` |
+| Commit emails | a warning (not a failure, yet) when a new commit carries a personal email address |
+
+To run the same checks yourself before pushing:
+
+```bash
+mkdocs build --strict
+python3 tools/check_safe.py --commits origin/main..HEAD
+```
+
+Links to *other* sites (Instagram, GitHub) aren't checked: those sites often
+block automated checkers, which would make the check fail for no real reason.
+
+### Keeping your email private
+
+Every commit records an email address, and on a public repo anyone can read
+it. To use GitHub's private stand-in address for this vault, run this once
+inside the vault folder:
+
+```bash
+git config user.email "310479016+LunarLanded@users.noreply.github.com"
+```
+
+Then, on GitHub, **Settings → Emails**, tick **Keep my email addresses
+private** and **Block command line pushes that expose my email**. Once the
+warning has stopped appearing, set `STRICT_COMMIT_EMAILS = True` in
+`tools/check_safe.py` to make it a failure.
+
 ## Adding a page
 
 1. Create the `.md` file under `docs/`

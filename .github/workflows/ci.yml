@@ -1,17 +1,100 @@
 name: ci
 
+# Runs on every push (including Obsidian's automatic vault backups) and on
+# every pull request. The checks take under a minute. GitHub only emails you
+# when a run FAILS, so a passing backup stays silent.
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main]
+  pull_request:
 
 permissions:
-  contents: write
+  contents: read
+
+# Vault backups can arrive minutes apart. If a newer push lands while an older
+# run is still going, cancel the older one rather than queueing them all.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  # Does the site build, and are all its links good?
+  build:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # --strict, together with the `validation:` block in mkdocs.yml, turns a
+      # link to a missing page, a link to a missing heading, or a page that
+      # isn't in the nav into a build failure rather than a silent bad deploy.
+      # It checks links between pages of this site, not links to other sites.
+      - run: mkdocs build --strict
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+
+  # Nothing that shouldn't be public: big files, stray notes outside the site,
+  # unexpected email addresses in files, and (as a warning) personal email
+  # addresses recorded on new commits. See tools/check_safe.py.
+  safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Work out which commits are new
+        id: range
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            echo "range=$PR_BASE..$PR_HEAD" >> "$GITHUB_OUTPUT"
+          elif ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            # No usable earlier commit (first push, or history was rewritten):
+            # check just the newest commit.
+            echo "range=$SHA~1..$SHA" >> "$GITHUB_OUTPUT"
+          else
+            echo "range=$BEFORE..$SHA" >> "$GITHUB_OUTPUT"
+          fi
+
+      - run: python3 tools/check_safe.py --commits "$RANGE"
+        env:
+          RANGE: ${{ steps.range.outputs.range }}
+
+  # Passwords, tokens and keys, checked by gitleaks over the commits in each
+  # push or pull request — so a key added and then deleted in the same push
+  # still fails.
+  secrets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Publish to GitHub Pages — only from main, and only if every check passed.
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [build, safety, secrets]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -23,6 +106,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
+          cache: pip
 
       # Cache key rotates weekly so plugin caches stay fresh.
       - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
@@ -36,8 +120,6 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      # --strict turns broken links and bad nav entries into build failures
-      # rather than letting them ship silently.
-      - run: mkdocs build --strict
-
-      - run: mkdocs gh-deploy --force
+      - run: mkdocs gh-deploy --force --strict
+        env:
+          NO_MKDOCS_2_WARNING: "1"
