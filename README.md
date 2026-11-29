@@ -1,4 +1,4 @@
-# C Siegel Photography — site source
+# Fodo Doto Studio Docs — site source
 
 Static site built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/),
 deployed to GitHub Pages by GitHub Actions.
@@ -18,11 +18,9 @@ Open <http://127.0.0.1:8000>. The server live-reloads on save.
 
 - [ ] Replace `<handle>` (Instagram) in `mkdocs.yml` and `docs/about/contact.md`
 - [ ] Add the `docs` CNAME DNS record (see Domain below)
-- [ ] Confirm `hello@csiegel.photography` is a real inbox (it's used in three places)
+- [ ] Confirm `support@fododoto.com` is a real inbox (it's used in a few places)
 - [ ] Drop a real `docs/assets/images/favicon.png`
-- [ ] Replace the placeholder gallery images
-- [ ] Write the actual copy in `docs/about/index.md` and `docs/plugin/index.md`
-- [ ] Have the licence and refund terms reviewed before publishing
+- [ ] Write the real copy in `docs/in-the-margins/usage.md` and `changelog.md`
 
 ## Push it to GitHub
 
@@ -54,26 +52,26 @@ domain rather than under a subpath. Two consequences:
 
 - Once you set the custom domain below, **every** project repo under
   `LunarLanded` with Pages enabled will also be served from it, at
-  `docs.csiegel.photography/<repo-name>/`. Harmless, just slightly odd naming.
+  `docs.fododoto.com/<repo-name>/`. Harmless, just slightly odd naming.
 - User sites can publish from any branch, `gh-pages` included, so the workflow
   here works as-is.
 
-## Domain — docs.csiegel.photography
+## Domain — docs.fododoto.com
 
-The main site is on Adobe, so a `/docs` subpath isn't available: one domain
+The main site (fododoto.com) is on Framer, so a `/docs` subpath isn't available: one domain
 can't point at two hosts. This is set up for a **subdomain** instead, which is
 the cleaner arrangement anyway — it's completely independent of the main site,
-so nothing here breaks when you move off Adobe.
+so nothing here breaks if the main site changes host.
 
 ### DNS
 
-At whoever holds DNS for `csiegel.photography`, add one record:
+At whoever holds DNS for `fododoto.com`, add one record:
 
 | Type | Host / Name | Value |
 | ---- | ----------- | ----- |
 | `CNAME` | `docs` | `lunarlanded.github.io` |
 
-That's it. This record only affects the `docs.` subdomain — your existing Adobe
+That's it. This record only affects the `docs.` subdomain — your existing Framer
 records for the apex and `www` are untouched, and the main site keeps working
 throughout.
 
@@ -84,7 +82,7 @@ you. Both are correct.
 
 1. Push this repo (see above) and let the `ci` workflow finish.
 2. **Settings → Pages** → source = **Deploy from a branch** → `gh-pages` / `(root)`.
-3. **Settings → Pages → Custom domain** → `docs.csiegel.photography` → Save.
+3. **Settings → Pages → Custom domain** → `docs.fododoto.com` → Save.
 4. Wait for the certificate to issue, then tick **Enforce HTTPS**. Usually
    minutes; occasionally up to 24 hours.
 
@@ -96,24 +94,6 @@ on the next push, and your custom domain would silently unset itself.
 
 Keeping `CNAME` in `docs/` means MkDocs copies it into the build output every
 time, so it survives. Don't move it.
-
-### When you move the main site off Adobe
-
-Nothing breaks — `docs.csiegel.photography` keeps serving throughout, because the
-`docs` DNS record is independent of the apex.
-
-But note the one bit of rework you've deferred: this site occupies the user-site
-repo, which is the only repo that can serve the *apex* `csiegel.photography`. So
-when you're ready to host the main photography site on GitHub Pages too, you'll
-need to:
-
-1. Create a project repo (e.g. `LunarLanded/docs`) and move this site into it,
-   keeping `docs/CNAME` as-is.
-2. Point the user-site repo at the main site instead, and set its custom domain
-   to `csiegel.photography`.
-
-It's a repo move, not a rewrite — the MkDocs config and content carry over
-unchanged. Worth knowing it's coming rather than discovering it mid-migration.
 
 ## Checks that run on every push
 
@@ -128,7 +108,7 @@ all of them pass.
 | Secrets | gitleaks looks for passwords, tokens and keys in the new commits |
 | Big files | anything over 1 MB (usually a full-size export by mistake) |
 | Stray files | anything at the top of the repo that isn't part of the site, such as a loose Obsidian note |
-| Email addresses | any address in the site's files other than `hello@csiegel.photography` |
+| Email addresses | any address in the site's files other than `support@fododoto.com` |
 | Commit emails | a warning (not a failure, yet) when a new commit carries a personal email address |
 
 To run the same checks yourself before pushing:
@@ -172,10 +152,10 @@ warning has stopped appearing, set `STRICT_COMMIT_EMAILS = True` in
 ├── overrides/main.html     # theme template overrides
 └── docs/
     ├── index.md
-    ├── CNAME               # docs.csiegel.photography
-    ├── portfolio/
-    ├── plugin/
-    ├── about/
+    ├── CNAME               # docs.fododoto.com
+    ├── in-the-margins/
+    ├── hello-world/
+    ├── contact.md
     └── assets/
         ├── images/
         └── stylesheets/extra.css

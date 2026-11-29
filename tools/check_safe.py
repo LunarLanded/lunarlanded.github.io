@@ -58,7 +58,7 @@ ALLOWED_TOP_LEVEL = {
 # The public contact address the site publishes, plus addresses that appear
 # in examples or third-party files and are known to be fine.
 ALLOWED_EMAILS = {
-    "hello@csiegel.photography",
+    "support@fododoto.com",
     "310479016+lunarlanded@users.noreply.github.com",  # GitHub's stand-in, quoted in the README
 }
 

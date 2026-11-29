@@ -3,20 +3,20 @@
 # Docs: https://squidfunk.github.io/mkdocs-material/reference/
 # ---------------------------------------------------------------------------
 
-site_name: C Siegel Photography
-site_description: Photography, tools, and odds and ends.
+site_name: Fodo Doto Studio Docs
+site_description: Help pages and side projects from Fodo Doto Studio.
 site_author: Charles Siegel
 
 # CANONICAL URL
 #
-# Serving from the subdomain docs.csiegel.photography, which is independent of
+# Serving from the subdomain docs.fododoto.com, which is independent of
 # wherever the main site is hosted (currently Adobe). This keeps working
 # unchanged when the main site moves off Adobe.
 #
 # The matching domain lives in docs/CNAME. It MUST stay inside docs/ so it gets
 # copied into every build — `gh-deploy --force` replaces the gh-pages branch
 # wholesale, so a CNAME written by the GitHub UI would be wiped on next deploy.
-site_url: https://docs.csiegel.photography/
+site_url: https://docs.fododoto.com/
 #
 # Plain GitHub Pages URL, if you want to test before wiring up DNS
 # (delete docs/CNAME too, or GitHub will keep trying to use the domain):
@@ -178,7 +178,7 @@ extra:
     - icon: fontawesome/brands/instagram
       link: https://instagram.com/fododoto
     - icon: fontawesome/solid/envelope
-      link: mailto:hello@csiegel.photography
+      link: mailto:support@fododoto.com
   generator: false   # hides "Made with Material for MkDocs" — flip to true to credit
 
 # ---------------------------------------------------------------------------
@@ -207,19 +207,10 @@ validation:
 
 nav:
   - Home: index.md
-  - Portfolio:
-      - portfolio/index.md
-      - Landscapes: portfolio/landscapes.md
-      - Portraits: portfolio/portraits.md
-      - Postcards: portfolio/postcards.md
-  - Lightroom Plugin:
-      - plugin/index.md
-      - Installation: plugin/installation.md
-      - Usage: plugin/usage.md
-      - Changelog: plugin/changelog.md
-      - FAQ: plugin/faq.md
+  - In the Margins:
+      - in-the-margins/index.md
+      - Usage: in-the-margins/usage.md
+      - FAQ: in-the-margins/faq.md
+      - Changelog: in-the-margins/changelog.md
   - Hello_World: hello-world/index.md
-  - About:
-      - about/index.md
-      - Contact: about/contact.md
-      - Licensing: about/licensing.md
+  - Contact: contact.md
