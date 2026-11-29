@@ -34,6 +34,14 @@ Photography, and a few tools I built because I needed them.
 
     [:octicons-arrow-right-24: Latest reading](hello-world/index.md)
 
+-   :material-snowflake-alert:{ .lg .middle } __Signal Orb__
+
+    ---
+
+    A glowing orb that lights up when snow is coming. A build guide for a small Matter smart-home gadget.
+
+    [:octicons-arrow-right-24: Build one](signal-orb/index.md)
+
 -   :material-account:{ .lg .middle } __About__
 
     ---
@@ -51,6 +59,7 @@ Photography, and a few tools I built because I needed them.
     This is a good spot for a short "what's new" list — a new gallery, a plugin
     release, a print drop. Delete the admonition once you've written yours.
 
+- **Signal Orb** — a snow-alert light for Apple Home, with a full build guide. [Build one](signal-orb/index.md)
 - **Hello_World** — first draft readings, November 2026 at 63.5. [See it](hello-world/index.md)
 - **Plugin v0.1.0** — first public release. [Changelog](plugin/changelog.md)
 - **New series** — [Landscapes](portfolio/landscapes.md)

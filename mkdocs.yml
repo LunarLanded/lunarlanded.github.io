@@ -219,6 +219,7 @@ nav:
       - Changelog: plugin/changelog.md
       - FAQ: plugin/faq.md
   - Hello_World: hello-world/index.md
+  - Signal Orb: signal-orb/index.md
   - About:
       - about/index.md
       - Contact: about/contact.md
