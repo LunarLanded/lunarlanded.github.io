@@ -29,6 +29,15 @@ site.
 
     [:octicons-arrow-right-24: Latest reading](hello-world/index.md)
 
+-   :material-snowflake-alert:{ .lg .middle } __Signal Orb__
+
+    ---
+
+    A glowing orb that lights up when snow is coming. A build guide for a small
+    Matter smart-home gadget.
+
+    [:octicons-arrow-right-24: Build one](signal-orb/index.md)
+
 -   :material-email:{ .lg .middle } __Contact__
 
     ---
