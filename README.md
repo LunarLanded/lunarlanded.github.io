@@ -54,11 +54,11 @@ domain rather than under a subpath. Two consequences:
 
 - Once you set the custom domain below, **every** project repo under
   `LunarLanded` with Pages enabled will also be served from it, at
-  `docs.csiegel.photography/<repo-name>/`. Harmless, just slightly odd naming.
+  `docs.fododoto.com/<repo-name>/`. Harmless, just slightly odd naming.
 - User sites can publish from any branch, `gh-pages` included, so the workflow
   here works as-is.
 
-## Domain — docs.csiegel.photography
+## Domain — docs.fododoto.com
 
 The main site is on Adobe, so a `/docs` subpath isn't available: one domain
 can't point at two hosts. This is set up for a **subdomain** instead, which is
@@ -67,7 +67,7 @@ so nothing here breaks when you move off Adobe.
 
 ### DNS
 
-At whoever holds DNS for `csiegel.photography`, add one record:
+At whoever holds DNS for `fododoto.com`, add one record:
 
 | Type | Host / Name | Value |
 | ---- | ----------- | ----- |
@@ -84,7 +84,7 @@ you. Both are correct.
 
 1. Push this repo (see above) and let the `ci` workflow finish.
 2. **Settings → Pages** → source = **Deploy from a branch** → `gh-pages` / `(root)`.
-3. **Settings → Pages → Custom domain** → `docs.csiegel.photography` → Save.
+3. **Settings → Pages → Custom domain** → `docs.fododoto.com` → Save.
 4. Wait for the certificate to issue, then tick **Enforce HTTPS**. Usually
    minutes; occasionally up to 24 hours.
 
@@ -99,7 +99,7 @@ time, so it survives. Don't move it.
 
 ### When you move the main site off Adobe
 
-Nothing breaks — `docs.csiegel.photography` keeps serving throughout, because the
+Nothing breaks — `docs.fododoto.com` keeps serving throughout, because the
 `docs` DNS record is independent of the apex.
 
 But note the one bit of rework you've deferred: this site occupies the user-site
@@ -172,7 +172,7 @@ warning has stopped appearing, set `STRICT_COMMIT_EMAILS = True` in
 ├── overrides/main.html     # theme template overrides
 └── docs/
     ├── index.md
-    ├── CNAME               # docs.csiegel.photography
+    ├── CNAME               # docs.fododoto.com
     ├── portfolio/
     ├── plugin/
     ├── about/

@@ -9,14 +9,14 @@ site_author: Charles Siegel
 
 # CANONICAL URL
 #
-# Serving from the subdomain docs.csiegel.photography, which is independent of
+# Serving from the subdomain docs.fododoto.com, which is independent of
 # wherever the main site is hosted (currently Adobe). This keeps working
 # unchanged when the main site moves off Adobe.
 #
 # The matching domain lives in docs/CNAME. It MUST stay inside docs/ so it gets
 # copied into every build — `gh-deploy --force` replaces the gh-pages branch
 # wholesale, so a CNAME written by the GitHub UI would be wiped on next deploy.
-site_url: https://docs.csiegel.photography/
+site_url: https://docs.fododoto.com/
 #
 # Plain GitHub Pages URL, if you want to test before wiring up DNS
 # (delete docs/CNAME too, or GitHub will keep trying to use the domain):
