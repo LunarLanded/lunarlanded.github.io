@@ -63,4 +63,4 @@ headline, the reading says so.
 | Launch | not started |
 
 The project's working files are private for now, while the method is still a
-draft. If you'd like to be a reviewer, [get in touch](../about/contact.md).
+draft. If you'd like to be a reviewer, [get in touch](../contact.md).

@@ -4,27 +4,22 @@ hide:
   - toc
 ---
 
-# C Siegel Photography
+# Fodo Doto Studio Docs
 
-Photography, and a few tools I built because I needed them.
+Help pages and side projects from [Fodo Doto Studio](https://fododoto.com/).
+The photographs, and everything about buying the plug-in, live on the main
+site.
 
 <div class="grid cards" markdown>
 
--   :material-camera:{ .lg .middle } __Portfolio__
+-   :material-tag-multiple:{ .lg .middle } __In the Margins__
 
     ---
 
-    Landscape and portrait work, organised by series.
+    Help for the AI keywording plug-in for Lightroom Classic: using it, common
+    problems, and what changed in each version.
 
-    [:octicons-arrow-right-24: Browse the galleries](portfolio/index.md)
-
--   :material-image-filter-vintage:{ .lg .middle } __Lightroom Plugin__
-
-    ---
-
-    A plugin for Lightroom Classic. Docs, install guide, and changelog.
-
-    [:octicons-arrow-right-24: Get started](plugin/index.md)
+    [:octicons-arrow-right-24: Plug-in help](in-the-margins/index.md)
 
 -   :material-clock-alert-outline:{ .lg .middle } __Hello_World__
 
@@ -34,23 +29,20 @@ Photography, and a few tools I built because I needed them.
 
     [:octicons-arrow-right-24: Latest reading](hello-world/index.md)
 
--   :material-account:{ .lg .middle } __About__
+-   :material-email:{ .lg .middle } __Contact__
 
     ---
 
-    Who I am, how to get in touch, and licensing terms for the images.
+    How to reach me for plug-in support.
 
-    [:octicons-arrow-right-24: Read more](about/index.md)
+    [:octicons-arrow-right-24: Get in touch](contact.md)
+
+-   :material-camera:{ .lg .middle } __The photographs__
+
+    ---
+
+    Postcards, On The Margin, and the plug-in's own page.
+
+    [:octicons-arrow-right-24: fododoto.com](https://fododoto.com/)
 
 </div>
-
-## Recent
-
-!!! tip "Replace this section"
-
-    This is a good spot for a short "what's new" list — a new gallery, a plugin
-    release, a print drop. Delete the admonition once you've written yours.
-
-- **Hello_World** — first draft readings, November 2026 at 63.5. [See it](hello-world/index.md)
-- **Plugin v0.1.0** — first public release. [Changelog](plugin/changelog.md)
-- **New series** — [Landscapes](portfolio/landscapes.md)
