@@ -7,9 +7,9 @@
     by hand via **File → Plug-in Manager → Add** and pick the
     `InTheMargins.lrplugin` folder.
 
-??? question "My licence key is rejected"
+??? question "My license key is rejected"
 
-    Check for a stray space when pasting. A licence covers up to two of your
+    Check for a stray space when pasting. A license covers up to two of your
     own computers, so you may also have hit that limit.
 
 ??? question "Does it work with Lightroom (the cloud one) or Lightroom mobile?"
