@@ -10,23 +10,26 @@
     rather than measured data. It is shown here so you can see what the
     project looks like, not as a finding.
 
-## Latest reading: November 2026, 63.5 out of 100
+## Latest reading: November 2026, 63.9 out of 100
 
-![Hello World November 2026 reading: headline 63.5 out of 100. Nuclear and great-power war 74; climate and Earth systems 69.3; biological 59; AI and automation shock 51.0 (low confidence); democratic integrity 64; global coordination capacity 63. Draft reading, not reviewed.](../assets/images/hello-world/2026-11.svg){ .no-lightbox }
+![Hello World November 2026 reading: headline 63.9 out of 100. Nuclear and great-power war 74; climate and Earth systems 70.9; biological 59; AI and automation shock 51.6 (low confidence); democratic integrity 64; global coordination capacity 63. Draft reading, not reviewed.](../assets/images/hello-world/2026-11.svg){ .no-lightbox }
 
 | Area | Weight | Score | Band |
 | ---- | -----: | ----: | ---- |
 | Nuclear & great-power war | 20 | 74 | 60–79 |
-| Climate & Earth systems | 15 | 69.3 | 60–79 |
+| Climate & Earth systems | 15 | 70.9 | 60–79 |
 | Biological | 10 | 59 | 40–59 |
-| AI & automation shock | 20 | 51.0 | 40–59 (low confidence) |
+| AI & automation shock | 20 | 51.6 | 40–59 (low confidence) |
 | Democratic integrity | 20 | 64 | 60–79 |
 | Global coordination capacity | 15 | 63 | 60–79 |
 
 The previous reading was September 2026, at 62.7. There was no October
 reading. November updated the two areas that move with data (climate and AI)
 and carried the other four forward after checking each against its list of
-events that would force a change.
+events that would force a change. On 16 December those two data-driven
+areas were moved again to November's own figures, which weren't out yet when
+the reading was first scored on 20 November. That took the headline from 63.5
+to 63.9.
 
 ## What it is
 
@@ -57,7 +60,7 @@ headline, the reading says so.
 | ----- | ----- |
 | Frame: name, what midnight means, the six areas, weights | done |
 | Method: scoring rules, tested against nine historical dates | first draft done |
-| Data: collect, score, rebuild 2015 to now | in progress: 27 of 29 data feeds working, ten years of monthly history, most of the headline still estimated |
+| Data: collect, score, rebuild 2015 to now | in progress: 26 of 29 data feeds working, ten years of monthly history, most of the headline still estimated |
 | Face: the clock image | first version done |
 | Outside review | started November 2026, no reviewers yet |
 | Launch | not started |
