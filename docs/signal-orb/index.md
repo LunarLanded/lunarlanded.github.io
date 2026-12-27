@@ -55,6 +55,12 @@ Tools: a soldering iron and solder, and a computer to load the code.
 
 Every Grove part connects with a Grove cable that has four colored wires. Cut the plug off one end of each cable and solder its wires to the board as below. Tape off any wire marked "not used."
 
+[![Wiring diagram: the five Grove parts on the left, the XIAO ESP32-C6 board on the right. Yellow signal wires go to D0 to D5, the temperature sensor's white wire goes to D4, the LED ring's red wire goes to 5V, all other red wires are twisted together to 3V3, and all black wires are twisted together to GND.](wiring.svg)](wiring.svg)
+
+*Tap or click the diagram to open it full size.*
+
+The same connections as a table:
+
 | Part | Yellow | White | Red (power) | Black (ground) |
 | --- | --- | --- | --- | --- |
 | LED ring | **D0** | not used | **5V** | GND |
