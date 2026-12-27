@@ -49,11 +49,21 @@ All the electronics come in one order from Seeed Studio. The globe is a standard
 
 No resistors or capacitors are needed with the Grove parts.
 
-Tools: a soldering iron and solder, and a computer to load the code.
+Tools:
+
+- A temperature-controlled soldering iron, thin rosin-core solder (0.6–0.8 mm) and a no-clean flux pen. See [Soldering tips](#soldering-tips).
+- Wire strippers, small flush cutters, and heat-shrink tubing (or electrical tape).
+- A computer to load the code.
 
 ## Wiring
 
 Every Grove part connects with a Grove cable that has four colored wires. Cut the plug off one end of each cable and solder its wires to the board as below. Tape off any wire marked "not used."
+
+[![Wiring diagram: the five Grove parts on the left, the XIAO ESP32-C6 board on the right. Yellow signal wires go to D0 to D5, the temperature sensor's white wire goes to D4, the LED ring's red wire goes to 5V, all other red wires are twisted together to 3V3, and all black wires are twisted together to GND.](wiring.svg)](wiring.svg)
+
+*Tap or click the diagram to open it full size.*
+
+The same connections as a table:
 
 | Part | Yellow | White | Red (power) | Black (ground) |
 | --- | --- | --- | --- | --- |
@@ -73,6 +83,57 @@ Tips:
 - **Test as you go:** wire the LED ring and button first, load the code and check they work, then add the sensors one at a time.
 - **Using a plain push button instead?** Wire it between D1 and GND, and set `BUTTON_IS_GROVE` to `false` in the code.
 - The code caps brightness at about 55% so the USB port isn't overloaded and the globe stays cool.
+
+### Soldering tips
+
+New to soldering? The joints in this build are all simple wire-to-pad joints, so it's a good first project. A few habits make them come out right the first time.
+
+**Set up**
+
+- Set the iron to about **340 °C (650 °F)** for leaded solder, or **360 °C (680 °F)** for lead-free.
+- Wipe the tip on a damp sponge or brass wool, then melt a little solder onto it. A shiny, "tinned" tip passes heat much better than a dull one.
+- Slide heat-shrink onto each wire **before** you solder it. It's easy to forget, and you can't add it afterwards.
+
+**Prepare each wire**
+
+1. Strip about 3 mm (⅛") of insulation.
+2. Twist the fine strands together tightly so none stick out.
+3. Dab a little flux on the bare end, then touch it with the iron and a bit of solder so the strands soak it up. A "tinned" wire end is stiff, neat and much easier to attach.
+
+**Make the joint**
+
+1. Push the tinned wire through the pin's hole from the top of the board.
+2. Touch the iron so it heats the pad **and** the wire at the same time, for 1–2 seconds.
+3. Feed solder into the joint itself, not onto the iron. It should flow around the wire and fill the hole.
+4. Take the solder away first, then the iron. The whole joint takes about 3 seconds.
+5. Hold still for a few seconds while it cools.
+
+A good joint is shiny and smooth, shaped like a small cone around the wire. A dull, lumpy or balled-up joint is a "cold joint" and may not conduct. Add a dab of flux and reheat it.
+
+**Where to use flux**
+
+Rosin-core solder already has some flux inside, which is enough for a simple joint on a clean pad. Extra flux from a pen helps wherever solder doesn't want to flow:
+
+| Where | Why it helps |
+| --- | --- |
+| Tinning the Grove wire ends | Gets solder to soak into all the fine strands instead of beading on top |
+| The board's pin pads (D0–D5, 5V, 3V3, GND) | Solder flows into the hole quickly, so the board spends less time hot |
+| The twisted red and black wire groups | Several wires at once take a lot of heat; flux lets the solder soak through the whole bundle |
+| The LED ring's pads, if you solder to them | Small pads; flux keeps the joint neat |
+| Fixing any joint | Old solder has used up its flux. Add fresh flux before reheating, or the joint stays dull and lumpy |
+
+Use only a small dab. Choose "no-clean" flux, which is safe to leave on. Other flux, and heavy rosin residue, can be cleaned off with isopropyl alcohol and an old toothbrush.
+
+!!! warning "Watch for bridges between pins"
+
+    The board's pins are close together. After each joint, look closely (a phone camera zoomed in works well) to check that no solder joins two neighboring pins. If it does, add flux and drag a clean iron tip between them, or soak it up with solder wick.
+
+**Stay safe**
+
+- Work with a window open or a small fan pulling the smoke away from your face.
+- Keep the iron in its stand whenever it's not in your hand, and unplug it when you finish.
+- Wear safety glasses when trimming wires; the cut ends can fly.
+- Wash your hands afterwards, especially with leaded solder.
 
 ## Loading the code
 
