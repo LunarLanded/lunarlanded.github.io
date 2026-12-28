@@ -5,13 +5,13 @@
 [:fontawesome-brands-github: Code on GitHub](https://github.com/LunarLanded/Signal-orb){ .md-button .md-button--primary }
 [:octicons-download-24: Download the code](https://github.com/LunarLanded/Signal-orb/archive/refs/heads/main.zip){ .md-button }
 
-*Last updated November 29, 2026*
+*Last updated December 27, 2026*
 
 ## What it does
 
-The orb is a frosted globe with a ring of color LEDs inside, run by a tiny board that speaks Matter, plus a button, a light sensor, a buzzer and a temperature sensor. Once paired, it works with Apple Home, Google Home, Alexa, SmartThings or Home Assistant. It shows up as these controls:
+The orb is a frosted globe with a ring of color LEDs inside, run by a tiny board that speaks Matter, plus a button, a light sensor, a buzzer and a temperature sensor. Once paired, it works with Apple Home, Google Home, Alexa, SmartThings or Home Assistant. It shows up as these controls. You name them when you add the orb to your home app; this guide uses the names below.
 
-| In your home app | What it does |
+| Name in your home app | What it does |
 | --- | --- |
 | **Orb** (a color light) | Glows in any color and brightness you pick |
 | **Orb Breathe** (a switch) | Slowly fades the orb in and out, about every 4 seconds. Good for "heads up." |
@@ -23,7 +23,7 @@ The orb is a frosted globe with a ring of color LEDs inside, run by a tiny board
 The button on top has two jobs:
 
 - **Short press:** dismiss. The orb and all its effects turn off, and your home app sees it, so an automation can react (for example, stop re-sending the alert).
-- **Hold for 10 seconds:** the orb blinks white three times and forgets its pairing, ready to add again.
+- **Hold for 10 seconds:** the orb blinks white three times and forgets its pairing, ready to add again. There are also ways to do this without the button; see [Starting over with pairing](#starting-over-with-pairing).
 
 When the room is dark, the orb dims to 20% and skips its chimes, so a 3 a.m. snow alert won't wake anyone. Before it is paired, the orb slowly breathes a soft white. After a power cut, it comes back doing whatever it was doing.
 
@@ -158,7 +158,7 @@ You load the code once with the free Arduino IDE. It takes about 20 minutes the 
    - **Board:** XIAO\_ESP32C6
    - **Partition Scheme:** the one named **Matter**
 7. Plug the board in with USB, pick its port under **Tools > Port**, and click **Upload** (the right-arrow button).
-8. Open **Tools > Serial Monitor** and set it to **115200**. Press the board's tiny RESET button. You should see a pairing code, a temperature reading and a light reading, and the ring should breathe soft white.
+8. Open **Tools > Serial Monitor** and set it to **115200**. Press the board's tiny RESET button. You should see a pairing code (repeated every 30 seconds until it's paired), plus a light reading and a temperature reading if those parts are turned on. The ring should breathe soft white.
 
 !!! tip "If the upload won't start"
 
@@ -171,7 +171,7 @@ You need a Matter hub at home already: an Apple TV or HomePod, a Google Nest hub
 1. In your home app, choose **Add device** (or **Add accessory**) and pick **Matter**.
 2. When asked for a QR code, choose **More options** or **Enter code** and type the pairing code from the Serial Monitor. You can also open the QR code link it printed and scan that.
 3. Your app will warn that this is an **uncertified accessory**. That's expected for anything homemade. Choose **Add anyway**.
-4. Give the controls names and put them in a room. The ring goes dark once pairing finishes (the orb starts out off).
+4. Name the controls and put them in a room. Your app shows the orb as one accessory with several controls; name them **Orb** (the light), **Orb Breathe**, **Orb Snow**, **Orb Flash**, **Orb Temperature** and **Orb Humidity** so they match this guide. To tell the three switches apart, turn the orb on, then flip each switch and watch which effect starts. The ring goes dark once pairing finishes (the orb starts out off).
 
 Apple Home and Home Assistant take homemade devices most easily. Google Home asks for a one-time free setup step in its developer console before it accepts homemade Matter devices; search for "Google Home developer console Matter test device" if you use Google.
 
@@ -271,13 +271,13 @@ To use the dismiss button, add an automation that runs when **Orb** turns off, f
 | --- | --- |
 | Ring stays dark | Check the ring's yellow wire goes to D0 and its red wire to 5V |
 | No pairing code in Serial Monitor | Speed must be 115200; press RESET after opening it |
-| Pairing fails partway | Move closer to the hub; hold the button 10 seconds to reset, then try again |
+| Pairing fails partway | Move closer to the hub, reset the pairing (hold the button 10 seconds, or type `forget` in the Serial Monitor), then try again |
 | Upload fails with "Failed to connect to ESP32-C6: No serial data received" | Hold the board's **B** (BOOT) button, plug in the USB cable (or tap **R**), let go of **B**, then click Upload. Press **R** afterwards to start the code. Still failing? Try a different USB cable (many only carry power), pick the right port under Tools > Port, set Tools > Upload Speed to 115200, and plug straight into the computer rather than a hub. |
 | Upload still fails with the parts connected | Try the bare board on its own. If that uploads, look for solder or a stray wire strand joining 3V3 to GND. |
 | Removed it from the app and want to re-add, or pairing is stuck | See [Starting over with pairing](#starting-over-with-pairing): hold the button 10 seconds, type `forget` in the Serial Monitor, or change `PAIRING_RESET_NUMBER` and upload |
 | Button does nothing, or acts pressed all the time | Check its yellow wire is on D1 and red on 3V3. Using a plain push button? Set `BUTTON_IS_GROVE` to `false`. |
-| Orb dims at the wrong times | The Serial Monitor prints the light reading every 30 seconds. Note it with the room dark and lit, then set `DARK_BELOW` and `BRIGHT_ABOVE` between the two. Set `AUTO_DIM` to `false` to turn dimming off. |
+| Orb dims at the wrong times | The Serial Monitor prints the light reading every 30 seconds. Note it with the room dark and lit, then set `DARK_BELOW` and `BRIGHT_ABOVE` between the two. Set `AUTO_DIM` to `false` to turn dimming off, or `USE_LIGHT_SENSOR` to `false` to ignore the light sensor completely. |
 | No chimes | Check the buzzer's yellow wire is on D3, that `USE_BUZZER` is `true`, and that the room isn't reading as dark. Set `QUIET_WHEN_DARK` to `false` to always chime. |
-| Orb Temperature and Orb Humidity still show after turning the sensor off | Apple Home can hold on to them. Remove the orb from the Home app, hold its button 10 seconds until it blinks white three times, then add it again. |
+| Orb Temperature and Orb Humidity still show after turning the sensor off | Apple Home can hold on to them. Remove the orb from the Home app, reset its pairing (see [Starting over with pairing](#starting-over-with-pairing)), then add it again. |
 | "Temperature sensor not responding" | Check the sensor's yellow wire is on D5 and white on D4; swapping them is the usual mistake |
 | Temperature reads a degree or two high | Move the sensor away from the board, or set `TEMP_OFFSET_C` to a correction like `-1.5` |
